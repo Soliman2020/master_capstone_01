@@ -67,7 +67,7 @@ project_01_reproducible_workflows/
 
 ```bash
 # 1. Clone the capstone repository (or copy this project folder)
-git clone <repo-url> capstone
+git clone https://github.com/Soliman2020/master_capstone_01.git capstone
 cd capstone/project_01_reproducible_workflows
 
 # 2. Create and activate a virtual environment
