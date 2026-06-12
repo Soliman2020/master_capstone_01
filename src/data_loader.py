@@ -43,11 +43,16 @@ def read_processed(name: str) -> pd.DataFrame:
 
 
 def write_processed(df: pd.DataFrame, name: str) -> Path:
-    """Write ``df`` to ``data/processed/<name>`` and return the path."""
-    path = _resolve(name, DATA_PROCESSED)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    df.to_parquet(path, index=False)
-    return path
+    """Write ``df`` to Parquet and CSV in ``data/processed/`` and return the Parquet path."""
+    parquet_path = _resolve(name, DATA_PROCESSED).with_suffix(".parquet")
+    csv_path = parquet_path.with_suffix(".csv")
+
+    parquet_path.parent.mkdir(parents=True, exist_ok=True)
+
+    df.to_parquet(parquet_path, index=False)
+    df.to_csv(csv_path, index=False)
+
+    return parquet_path
 
 
 def list_raw() -> list[Path]:
