@@ -22,7 +22,6 @@ PROJECT_ROOT: Path = Path(__file__).resolve().parents[1]
 # callers don't have to think about OS separators.
 DATA_RAW: Path = PROJECT_ROOT / "data" / "raw"
 DATA_PROCESSED: Path = PROJECT_ROOT / "data" / "processed"
-DATA_SEED: Path = PROJECT_ROOT / "data" / "seed"
 REPORTS: Path = PROJECT_ROOT / "reports"
 
 # Default file names for the synthetic datasets written by generators.py.
@@ -34,8 +33,7 @@ def ensure_data_dirs() -> None:
     """Create the data/ subdirs if they don't exist.
 
     Cheap, idempotent, and safe to call from a notebook before the first
-    write. We don't touch data/seed here because seed CSVs are versioned
-    deliberately and shouldn't be created implicitly.
+    write. Only the dirs that this project actually uses are created
     """
     DATA_RAW.mkdir(parents=True, exist_ok=True)
     DATA_PROCESSED.mkdir(parents=True, exist_ok=True)
