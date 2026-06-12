@@ -1,0 +1,7 @@
+
+numpy
+pandas
+jupyter 
+notebook
+pyarrow         # required for parquet support
+fastparquet     # required for parquet support
