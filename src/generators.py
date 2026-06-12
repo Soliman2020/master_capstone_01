@@ -265,7 +265,9 @@ def write_raw(
     s_path = out_dir / SURVEILLANCE_PARQUET
     a_path = out_dir / ACCESS_PARQUET
     surveillance.to_parquet(s_path, index=False)
+    surveillance.to_csv(s_path.with_suffix(".csv"), index=False)  # also write CSV for easy eyeballing
     access.to_parquet(a_path, index=False)
+    access.to_csv(a_path.with_suffix(".csv"), index=False)  # also write CSV for easy eyeballing
     return s_path, a_path
 
 
