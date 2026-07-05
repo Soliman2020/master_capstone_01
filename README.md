@@ -1,4 +1,5 @@
 # Project 1 — AI Programming Foundations (EDA & Cleaning)
+![](https://github.com/user-attachments/assets/f79acd4d-1382-4a3f-8900-d5f5b5dfa937)
 
 > **Capstone context.** This is the first of seven projects in the
 > Udacity AI Mastery Capstone: the *AI Security Operations Copilot*. Every
